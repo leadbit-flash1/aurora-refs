@@ -40,10 +40,18 @@ Prompt template: the GTA V style opening from the pilates prompt + "Vertical bac
 | `bg_shop_wrecked.png` | Same shop at night, wrecked, broken window, moon | Edit Image from `bg_shop.png` changed nothing; made from text instead |
 | `bg_port.png` | Port by day, schooner with lion figurehead | |
 | `bg_port_night.png` | Night waterfront, neon, stars | neon sign has gibberish lettering |
+| `bg_schooner_cabin.png` | Jenna's cabin: Leo star chart, brass kettle, starfish pet | |
+| `bg_stable_night.png` | Stable at night, one lantern, moonlit door | |
+| `bg_club_day.png` | Club closed by day, light beam, dark corners for the cops | chairs stand on the floor, not upside down on tables |
+| `bg_club_basement.png` | Stone basement, crates, chains, portcullis with spikes at the top | |
+| `bg_port_chase.png` | Coast road at night, dark car, searchlight from the schooner | the car's headlights are on (prompt asked for off) |
+| `bg_dawn.png` | Pier at sunrise, crane shadow, schooner with lion | |
+| `bg_deck_night.png` | Schooner deck at night, lion figurehead, mint tea, Leo in the sky | |
+| `bg_sunset_ride.png` | Sandy coast road at sunset, sun setting into the sea | |
 
-Still to do: `bg_club_day`, `bg_stable_night`, `bg_schooner_cabin` (prompt ready: captain's cabin, Leo star chart, brass kettle, starfish pet), `bg_club_basement`, `bg_port_chase`, `bg_dawn`, `bg_deck_night`, `bg_sunset_ride`.
+All 15 backgrounds done (2026-11-28).
 
-When `Guaryn/...` says "Queue is full", call the same Space copy `JaxK49/qwen-image-2.1-uncensored-aio-loras` through `dynamic_space` (tool `qwen_image_2_1_uncensored_aio_loras_generate`, same parameters). It uses the same ZeroGPU runs limit (8 runs on 2026-11-27).
+When `Guaryn/...` says "Queue is full", call the same Space copy `JaxK49/qwen-image-2.1-uncensored-aio-loras` through `dynamic_space` (tool `qwen_image_2_1_uncensored_aio_loras_generate`, same parameters). It uses the same ZeroGPU runs limit (8 runs a day on 2026-11-27 and 2026-11-28). Guaryn may also time out; JaxK49 then works.
 
 ## Putting sprites into the engine
 
