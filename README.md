@@ -53,6 +53,18 @@ All 15 backgrounds done (2026-11-28).
 
 When `Guaryn/...` says "Queue is full", call the same Space copy `JaxK49/qwen-image-2.1-uncensored-aio-loras` through `dynamic_space` (tool `qwen_image_2_1_uncensored_aio_loras_generate`, same parameters). It uses the same ZeroGPU runs limit (8 runs a day on 2026-11-27 and 2026-11-28). Guaryn may also time out; JaxK49 then works.
 
+## Panoramas (wide backgrounds)
+
+The engine treats a background as a panorama when its width is at least 0.9 of its height (`BGPAN_MIN_ASPECT` in `player1.js`); no flags in the story. On its first show in a playthrough the camera flies over it (~2.5 s, a tap makes it 4x faster) from the far end to the first speaker's side, then the character and text appear. A background that opens with a chapter card gets no extra fly-over: the card already pans over it.
+
+Size: **about 1400x1344** (≈1.04:1). Phone 9:19.5 scrolls ±~390 px from the centre (more than a screen width in total), iPad 3:4 ±~120 px. All backgrounds are drawn as "cover", so there are no bars on any screen.
+
+How to make one (1 run per background): Edit Image (1 Ref) with the 768x1344 original as `ref_image_1`, LoRA `Outpaint`, aspect `Portrait · 3:4 (864x1152)`, 25 steps, seed `584075567`, prompt = what continues to the left and right + the GTA V style line. The Space shrinks the picture to 72% and fills the gray around it. Then
+`python3 tools/widen_bg.py outputs/bg/<name>.png <space_output.png> outputs/bg/<name>_wide.png`
+crops the rows the picture used, scales them back to 1344 high and pastes the full-res original over the centre (only the new sides are upscaled).
+
+Panoramic: `bg_club_night`, `bg_pilates`, `bg_port`, `bg_port_night`, `bg_port_chase`, `bg_dawn`, `bg_deck_night`, `bg_sunset_ride`. Rooms (shop, wrecked shop, cabin, basement, stables, club by day) stay 768x1344.
+
 ## Putting sprites into the engine
 
 `python3 tools/prep_sprite.py outputs/<name>.png newtex/<engine_name>.png [--flip]` crops to the figure, scales all characters with one fixed factor (a standing figure of ~1260 px in a 768x1344 generation becomes 1000 px) and puts the feet on the bottom edge. The engine mirrors right-side characters, so a character on the right that faces left in the generation needs `--flip` (Petrovich, Estebald, horse). Wide left-side sprites (pilates, stage) get transparent padding on the left so they don't go off screen.
