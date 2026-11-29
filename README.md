@@ -46,7 +46,7 @@ Prompt template: the GTA V style opening from the pilates prompt + "Vertical bac
 | `bg_club_basement.png` | Stone basement, crates, chains, portcullis with spikes at the top | |
 | `bg_port_chase.png` | Coast road at night, dark car, searchlight from the schooner | the car's headlights are on (prompt asked for off) |
 | `bg_dawn.png` | Pier at sunrise, crane shadow, schooner with lion | |
-| `bg_deck_night.png` | Schooner deck at night, lion figurehead, mint tea, Leo in the sky | |
+| `bg_deck_night.png` | Schooner deck at night, lion figurehead, mint tea, Leo in the sky | Regenerated 2026-11-30: view along our own deck to our bow, the lion is mounted on our stem (before it looked like another ship's) |
 | `bg_sunset_ride.png` | Sandy coast road at sunset, sun setting into the sea | |
 
 All 15 backgrounds done (2026-11-28).
@@ -82,6 +82,9 @@ Panoramic: `bg_club_night`, `bg_pilates`, `bg_port`, `bg_port_night`, `bg_port_c
 | `outputs/aurora_pilates_side_584075567.png` | Aurora pilates teaser, side view, transparent PNG sprite (approved pose) |
 | `outputs/aurora_pilates_side_584075567_src.png` | Same, original on flat orange background |
 | `outputs/aurora_stage_584075567.png` | ⚠️ **TEMPORARY — REGENERATE: outfit too dark.** Aurora stage costume (PEGI-12: long sleeves, high neck, tights, chiffon skirt), pole, glowing UV henna wings; generated on flat deep violet, cut with `--ml` (`_src.png` = on violet) |
+| `outputs/aurora_stage_v3_584075567.png` | **Current stage sprite (2026-11-30).** Lilac sequined costume, dancing free with **no pole** (the club background already has one); 1 ref = `aurora_face_ref_straight.png`, orange bg, base model 28 steps. Chiffon tail recoloured violet after the key-out |
+| `outputs/aurora_pilates_stand_584075567.png` | **Pilates class, standing (2026-11-30).** Same outfit as the pilates teaser (white crop top, grey leggings with orange chevrons, white sneakers), laughing; used in s02_5 so the class scene never switches to the casual outfit |
+| `outputs/estebald_horse_v4_584075567.png` | **Estebald horse, full body (2026-11-30).** Regenerated from `estebald_horse_v2.png` as 1 ref with "whole horse, correct anatomy, long slender legs". Outpainting the bottom of v2 failed (legs came out too short) |
 | `outputs/aurora_worried_584075567.png` | Aurora worried: casual outfit, hands clasped at chest, anxious face; transparent PNG (`_src.png` = on orange) |
 | `outputs/aurora_casual_v3_584075567.png` | **Approved.** Aurora casual/riding sprite: linen shirt, jeans, knee-high riding boots, apple; dancer proportions (~8 heads, long legs); transparent PNG (`_src.png` = on orange) |
 
