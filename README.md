@@ -46,7 +46,7 @@ Prompt template: the GTA V style opening from the pilates prompt + "Vertical bac
 | `bg_club_basement.png` | Stone basement, crates, chains, portcullis with spikes at the top | |
 | `bg_port_chase.png` | Coast road at night, dark car, searchlight from the schooner | the car's headlights are on (prompt asked for off) |
 | `bg_dawn.png` | Pier at sunrise, crane shadow, schooner with lion | |
-| `bg_deck_night.png` | Schooner deck at night, lion figurehead, mint tea, Leo in the sky | Regenerated 2026-11-30: view along our own deck to our bow, the lion is mounted on our stem (before it looked like another ship's) |
+| `bg_deck_night.png` | Schooner deck at night, lion figurehead, mint tea, Leo in the sky | Regenerated 2026-12-01: view along our own deck to a plain bow, **no figurehead** (the lion came out wrong). Edit Image "remove the lion" failed (lion stayed, colours burnt) — made with Text to Image; the prompt describes the bow as plain and never names the lion/figurehead (naming it brings it back) |
 | `bg_sunset_ride.png` | Sandy coast road at sunset, sun setting into the sea | |
 
 All 15 backgrounds done (2026-11-28).
