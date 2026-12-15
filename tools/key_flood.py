@@ -1,4 +1,4 @@
-# usage: key_flood.py src.png out.png [--vmin 175] [--noholes]  (--noholes: only border-connected background, for skin close to the bg colour)
+# usage: key_flood.py src.png out.png [--vmin 175] [--noholes]  (--noholes: enclosed holes only if flat background colour, for skin close to the bg colour)
 # Cut-out for textured / shadowed orange backgrounds: orange-ish regions connected to the border are
 # background, plus big enclosed orange holes (gaps between chair slats, arms); small ones (gold buttons) stay.
 import sys, numpy as np, cv2
@@ -14,7 +14,9 @@ border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
 ref = np.median(rgb[np.isin(lab, list(border - {0}))], axis=0)  # background colour
 for i in range(1, n):
     if i in border: bg[lab == i] = 1
-    elif '--noholes' not in sys.argv and st[i, 4] > 900 and np.abs(rgb[lab == i].mean(0) - ref).max() < 35: bg[lab == i] = 1
+    elif st[i, 4] > 900:
+        px = rgb[lab == i].astype(float)  # --noholes: keep holes unless they are flat background (skin has shading)
+        if np.abs(px.mean(0) - ref).max() < 35 and ('--noholes' not in sys.argv or (np.abs(px - ref).max(1) < 20).mean() > 0.8): bg[lab == i] = 1
 fg = (1 - bg).astype(np.uint8)
 n, lab, st, _ = cv2.connectedComponentsWithStats(fg, connectivity=8)
 fg = (lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8)
