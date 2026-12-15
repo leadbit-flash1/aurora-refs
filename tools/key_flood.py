@@ -1,4 +1,4 @@
-# usage: key_flood.py src.png out.png [--vmin 175] [--noholes]  (--noholes: enclosed holes only if flat background colour, for skin close to the bg colour)
+# usage: key_flood.py src.png out.png [--vmin 175] [--tol N]  (--tol: bg = within N of the border colour per channel) [--noholes]  (--noholes: enclosed holes only if flat background colour, for skin close to the bg colour)
 # Cut-out for textured / shadowed orange backgrounds: orange-ish regions connected to the border are
 # background, plus big enclosed orange holes (gaps between chair slats, arms); small ones (gold buttons) stay.
 import sys, numpy as np, cv2
@@ -7,6 +7,10 @@ vmin = int(sys.argv[sys.argv.index('--vmin') + 1]) if '--vmin' in sys.argv else 
 rgb = np.array(Image.open(sys.argv[1]).convert('RGB'))
 hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV).astype(int)
 bgish = ((hsv[..., 0] >= 4) & (hsv[..., 0] <= 26) & (hsv[..., 1] > 165) & (hsv[..., 2] > vmin)).astype(np.uint8)
+if '--tol' in sys.argv:  # tight RGB distance to the border colour: for skin/props close to the bg colour
+    tol = int(sys.argv[sys.argv.index('--tol') + 1])
+    edge = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+    bgish = (np.abs(rgb.astype(int) - np.median(edge, 0)).max(-1) < tol).astype(np.uint8)
 bgish = cv2.morphologyEx(bgish, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
 n, lab, st, _ = cv2.connectedComponentsWithStats(bgish, connectivity=4)
 H, W = bgish.shape; bg = np.zeros_like(bgish)
